@@ -37,6 +37,7 @@ test("it says what it cannot do", () => {
   assert.equal(check("(a)\\1", "php").state, "unread");
   assert.equal(check("\\A[a-z]+\\z", "js").state, "misread");
   assert.equal(check("^[a-z]{,5}$", "js").state, "misread");
+  assert.match(check("^[a-z]{,5}$", "php").note, /Older PHP/);
   assert.equal(check("^a$", "js", "", "b").state, "example");
 });
 

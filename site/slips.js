@@ -145,6 +145,8 @@ export function check(pattern, way, flagText = "", goodText = null) {
   const flags = [...flagText].filter((f) => known.includes(f)).join("");
   const base = { way, lang, call: WAYS[way].call, flags };
   let accepts, meant, good, tree;
+  const noStart = /\{,\d+\}/.test(pattern.replace(/\\./gs, ""));
+  if (fam === "php" && noStart) return { ...base, state: "misread", note: "Older PHP reads {,n} as plain text, newer PHP as a repeat (from PCRE2 10.43 on). Write {0,n}." };
   try {
     accepts = compile(pattern, way, flags);
     const all = parse(pattern, fam, flags).flags;
@@ -162,7 +164,7 @@ export function check(pattern, way, flagText = "", goodText = null) {
   if (goodText !== null && !accepts(goodText)) return { ...base, state: "example", note: "This pattern turns your own example down." };
   const own = allNodes(parse(pattern, fam, flags).tree);
   if (own.some((n) => n.literalAnchor)) return { ...base, state: "misread", note: "JavaScript reads \\A, \\Z and \\z as plain letters. Use ^ and $." };
-  if (["js", "php", "go"].includes(fam) && /\{,\d+\}/.test(pattern.replace(/\\./gs, "")) && !good.some(accepts)) return { ...base, state: "misread", note: `${lang} reads {,n} as plain text. Write {0,n}.` };
+  if (["js", "go"].includes(fam) && noStart && !good.some(accepts)) return { ...base, state: "misread", note: `${lang} reads {,n} as plain text. Write {0,n}.` };
   good = good.filter(accepts);
   if (!good.length) return { ...base, state: "example", note: "No text found that this pattern takes. Give one of your own." };
 

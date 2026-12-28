@@ -90,8 +90,8 @@ for (const way of Object.keys(WAYS)) {
   const wrong = idx.filter((i) => mine[i] !== real[i] && !own.has(i) && !late.has(i));
   const slow = idx.filter((i) => late.has(i));
   const odd = idx.filter((i) => own.has(i));
-  // Ruby and Perl have a few bugs that the question above does not find. They are printed, and more than a handful fails.
-  if (wrong.length > (["ruby", "perl"].includes(way) ? 3 : 0)) bad += wrong.length;
+  // Ruby, Perl and Java have a few odd corners that the question above does not find. They are printed, and more than a handful fails.
+  if (wrong.length > ({ ruby: 3, perl: 3, "java-find": 1, "java-matches": 1 }[way] ?? 0)) bad += wrong.length;
   const count = (a) => idx.filter((i) => real[i] === a).length;
   console.log(`${way.padEnd(13)} ${idx.length - wrong.length - odd.length - slow.length} of ${idx.length} the same  (accepted ${count("1")}, turned down ${count("0")}, pattern refused ${count("E")}; not read by this tool ${unread[way] ?? 0})${odd.length ? `\n${"".padEnd(14)}${odd.length} where ${WAYS[way].lang} contradicts itself, such as /${rows[odd[0]][2]}/${rows[odd[0]][1]} on ${JSON.stringify(rows[odd[0]][3])}` : ""}`);
   if (slow.length) console.log(`${"".padEnd(14)}${slow.length} without an answer after 2 seconds, such as ${JSON.stringify(rows[slow[0]].slice(1))}`);

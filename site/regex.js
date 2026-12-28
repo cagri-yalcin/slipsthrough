@@ -213,7 +213,8 @@ export function parse(pattern, fam, flags) {
     if (!m || (!m[1] && !m[3])) return null;
     if (!m[1]) {
       if (fam === "java" || strict) refuse("{,n} is not allowed here; it is written {0,n}");
-      if (["js", "php", "go"].includes(fam)) return null; // plain text
+      if (fam === "php") unread("{,n}, which older and newer PHP read differently");
+      if (["js", "go"].includes(fam)) return null; // plain text
     }
     at = i;
     const lo = Number(m[1] || 0), hi = m[2] ? (m[3] ? Number(m[3]) : Infinity) : lo;
@@ -251,7 +252,7 @@ export function parse(pattern, fam, flags) {
       const begin = at;
       while (at < src.length && ch() !== "|" && ch() !== ")") {
         // {,5} as plain text
-        if (looking("{,") && list.length && ["js", "php", "go"].includes(fam) && !strict) { list.push({ t: "ch", c: src[at++], at: at - 1 }); continue; }
+        if (looking("{,") && list.length && ["js", "go"].includes(fam) && !strict) { list.push({ t: "ch", c: src[at++], at: at - 1 }); continue; }
         list.push(piece());
         // Ruby gives odd answers here: "ab".match?(/\Z.*/m) is false
         if (fam === "ruby" && ["end", "endish"].includes(list.at(-2)?.t) && list.at(-1).t === "many") unread("a repeat after \\Z or \\z");

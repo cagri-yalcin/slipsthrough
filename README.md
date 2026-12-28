@@ -37,14 +37,14 @@ Without `--in` it looks at all seven. `--file patterns.txt` reads one pattern pe
 | `[A-z]`, which holds six other signs | `^[A-z]+$` | `^bc` |
 | `\d` for the digits of every alphabet | `^\d{4}$` in Python and Perl | `٣230` |
 
-It also tells you when a pattern does not mean what it says: `\A` is only the letter A in JavaScript, and `{,5}` is plain text in JavaScript and Go.
+It also tells you when a pattern does not mean what it says: `\A` is only the letter A in JavaScript, and `{,5}` is plain text in JavaScript and Go. In PHP it depends on the version: plain text with PCRE2 10.42, a repeat with 10.46. An update can change what such a check lets in.
 
 ## How it is checked
 
 The answers come from a small regular expression engine in [`site/regex.js`](site/regex.js) that follows the rules of each language.
 
-- `bench/engine.mjs` makes random patterns and texts and asks the real languages the same questions. In the largest run that was 3,000,000 questions, 300,000 for each of ten calls. JavaScript, Python, PHP, Go and Java never gave a different answer. Fourteen questions, some of them in Python, PHP, Ruby and Perl, had no answer within the limit, because those languages try one way after another. This engine does not.
-- In 22 questions Ruby or Perl gave a different answer. In 20 of them Perl changes its own answer when a part that adds nothing is put in front. The other two are Ruby's: `" bbb_k".match?(/\b.{2,}_k\z/)` is false in Ruby 3.3.
+- `bench/engine.mjs` makes random patterns and texts and asks the real languages the same questions. In the largest run that was 3,000,000 questions, 300,000 for each of ten calls. JavaScript, Python, PHP and Go never gave a different answer. Eleven questions had no answer after 2 seconds, because Python, PHP, Ruby and Perl try one way after another. This engine does not.
+- 21 questions got a different answer. In 16 of them Perl changes its own answer when a part that adds nothing is put in front. Four are Ruby's: `" bbb_k".match?(/\b.{2,}_k\z/)` is false in Ruby 3.3. One is Java's, about a group that can be empty and is repeated with `{2}?`.
 - `bench/fixes.mjs` takes 1,500 patterns that look like real ones. All 36,949 texts it listed got past the original checks, and the rewritten code, run exactly as it is printed, gave the right answer for 23,202 of 23,202 texts.
 
 Every push does both again with new patterns.
@@ -56,7 +56,7 @@ Every push does both again with new patterns.
 - An open end can be on purpose, for example when you only check that a link starts with `https://`. The tool cannot know that.
 - It does not read lookbehind, backreferences, possessive repeats, `\p{…}`, the `x` flag or letters outside a-z in the pattern. It says so instead of guessing.
 - It does not tell you if a pattern is slow.
-- Measured with Node.js 22, Python 3.13, PHP 8.3 (PCRE2 10.42), Ruby 3.3, Perl 5.38, Go 1.24 and Java 21, with text and not bytes. Python 3.14 also knows `\z`.
+- Measured with Node.js 22, Python 3.13, PHP 8.3 (PCRE2 10.42), Ruby 3.3, Perl 5.38, Go 1.24 and Java 21, with text and not bytes. The run on every push uses newer ones, such as PHP 8.5 and Java 25. Python 3.14 also knows `\z`.
 
 ## Before this
 
