@@ -1,0 +1,11 @@
+{
+  "name": "slipsthrough",
+  "version": "0.1.0",
+  "description": "Shows what your input check lets in that you did not mean to, in seven languages.",
+  "type": "module",
+  "bin": { "slipsthrough": "bin/slipsthrough.mjs" },
+  "files": ["bin", "site/regex.js", "site/slips.js"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SlipsThrough: what does your input check let in?</title>
+<meta name="description" content="Type a regular expression that checks input and see which texts get past it in JavaScript, Python, PHP, Ruby, Perl, Go and Java, and how to close the gap.">
+<meta property="og:title" content="^[a-z]+$ lets more in than letters">
+<meta property="og:description" content="See what gets past your input check in seven languages, and how to close the gap.">
+<meta property="og:image" content="https://cagri-yalcin.github.io/slipsthrough/card.png">
+<meta property="og:url" content="https://cagri-yalcin.github.io/slipsthrough/">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 0h10v11H3z' fill='%23b3281e'/%3E%3Cpath d='M5 12h6l1 4H4z' fill='%2313241a'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="words">
+    <h1><code>^[a-z]+$</code> lets more in than letters</h1>
+    <p class="lead">In most languages a line break slips under the door as well. In Ruby, whole extra lines do. Type the pattern that guards your form and see what gets past it.</p>
+  </div>
+  <div class="door" aria-hidden="true">
+    <div class="leaf"><code id="sign">^[a-z]+$</code><i></i></div>
+    <div class="note" id="note"></div>
+  </div>
+</header>
+<main>
+  <form id="ask">
+    <label for="pattern">Your pattern, without the slashes or quotes around it</label>
+    <input id="pattern" value="^[a-z]+$" spellcheck="false" autocapitalize="off" autocomplete="off">
+    <div class="side">
+      <div>
+        <label for="good">A text it should accept <span>(only needed if none is found)</span></label>
+        <input id="good" spellcheck="false" autocapitalize="off" autocomplete="off">
+      </div>
+      <fieldset>
+        <legend>Flags</legend>
+        <label><input type="checkbox" value="i"> i</label>
+        <label><input type="checkbox" value="m"> m</label>
+        <label><input type="checkbox" value="s"> s</label>
+        <label><input type="checkbox" value="u"> u</label>
+      </fieldset>
+    </div>
+    <p class="try">Or try
+      <button type="button" data-p="^cat|dog$">^cat|dog$</button>
+      <button type="button" data-p="^www.example.com$">^www.example.com$</button>
+      <button type="button" data-p="^[A-z]+$">^[A-z]+$</button>
+      <button type="button" data-p="^\d{4}$">^\d{4}$</button>
+    </p>
+  </form>
+  <noscript><p>This page works the answer out in your browser and needs JavaScript for it.</p></noscript>
+
+  <section aria-labelledby="answer">
+    <h2 id="answer" aria-live="polite"></h2>
+    <p id="more"></p>
+    <div id="list"></div>
+  </section>
+
+  <section aria-labelledby="ends">
+    <h2 id="ends">Where does $ end?</h2>
+    <p>The same two signs mean different things. This is what <code>^[a-z]+$</code> does with <code>abc</code> and a line break, without any flags:</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways">
+      <table>
+        <thead><tr><th scope="col">Language</th><th scope="col"><code>abc↵</code></th><th scope="col"><code>abc↵anything</code></th><th scope="col">To mean the real end, write</th></tr></thead>
+        <tbody id="table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="checked">
+    <h2 id="checked">Is this right?</h2>
+    <p>Random patterns and texts went to the real languages and to this page, and both had to say the same. Every stricter check it prints was also run as printed. <a href="https://github.com/cagri-yalcin/slipsthrough#how-it-is-checked">See how it is checked</a>, or use it <a href="https://github.com/cagri-yalcin/slipsthrough">from the command line</a>.</p>
+    <p>A pattern can only check how a text looks. It does not make the text safe to put into a database query, a command or a page.</p>
+  </section>
+</main>
+<footer><p>SlipsThrough is free and open source. Made by <a href="https://github.com/cagri-yalcin">İbrahim Çağrı Yalçın</a>. Nothing you type leaves this page.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
